@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PuzzleDiagram from '../components/PuzzleDiagram.astro';
+import { challenges, seasons, games, url, LATEST_SEASON, seasonTitle, challengeLabel, PUZZLE_TYPE_LABELS } from '../lib/site';
+const puzzles = challenges.filter((c) => c.puzzleTypes.length);
+const latestPuzzles = puzzles.filter((c) => c.season === LATEST_SEASON).slice(-4).reverse();
+const recent = latestPuzzles.length ? latestPuzzles : puzzles.slice(-4).reverse();
+---
+<Base>
+  <section class="hero">
+    <div>
+      <p class="kicker" style="color:#ffd7b8">Unofficial fan hub</p>
+      <h1>Study the puzzles. Practice the puzzles. Know the islands.</h1>
+      <p>A free fan reference for Survivor's challenges and puzzles, a training ground for slide and word puzzles, and a respectful guide to Fiji, where the show films.</p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <a class="btn" href={url('training/daily/')}>Play today's puzzle</a>
+        <a class="btn ghost" style="color:#fff;border-color:#fff" href={url('wiki/puzzles/')}>Browse puzzles</a>
+      </p>
+    </div>
+    <PuzzleDiagram type="slide" caption=" " />
+  </section>
+
+  <div class="grid">
+    <a class="card link" href={url('wiki/')}>
+      <p class="kicker">Wiki</p><h2>Puzzle and challenge wiki</h2>
+      <p class="muted">{challenges.length.toLocaleString()} challenges and {puzzles.length} puzzles from {seasons.length} seasons, searchable and filterable by type, season and format.</p>
+    </a>
+    <a class="card link" href={url('training/')}>
+      <p class="kicker">Training</p><h2>Puzzle training</h2>
+      <p class="muted">{games.length} playable puzzles: sliding tiles, sliding blocks and word puzzles, with timers and personal bests.</p>
+    </a>
+    <a class="card link" href={url('fiji/')}>
+      <p class="kicker">Fiji guide</p><h2>Fiji guide</h2>
+      <p class="muted">Filming islands, culture and etiquette, plants and food, ocean safety and travel basics.</p>
+    </a>
+  </div>
+
+  <h2>Latest puzzles: season {recent[0]?.season}{seasonTitle(recent[0]?.season) !== String(recent[0]?.season) && ` (${seasonTitle(recent[0]?.season)})`}</h2>
+  <div class="grid">
+    {recent.map((c) => (
+      <a class="card link" href={url(`wiki/challenges/${c.slug}/`)}>
+        <p class="kicker">{challengeLabel(c)}</p>
+        <h3>{c.name}</h3>
+        <p>{c.puzzleTypes.map((t) => <span class="pill">{PUZZLE_TYPE_LABELS[t].split(' (')[0]}</span>)}</p>
+      </a>
+    ))}
+  </div>
+
+  <div class="notice small">
+    <strong>Unofficial.</strong> This site is made by fans and is not connected to CBS, Paramount or the show's producers. It uses no footage or screenshots; puzzle images are original diagrams.
+  </div>
+</Base>

@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ChallengeRow from '../../../components/ChallengeRow.astro';
+import { seasons, challenges, url, formatDate, LATEST_SEASON } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return seasons.map((s) => ({ params: { season: String(s.season) }, props: { s } }));
+}
+const { s } = Astro.props;
+const list = challenges.filter((c) => c.season === s.season);
+const prev = seasons.find((x) => x.season === s.season - 1);
+const next = seasons.find((x) => x.season === s.season + 1);
+---
+<Base title={s.name} searchable>
+  <p class="breadcrumbs"><a href={url('wiki/')}>Wiki</a> / <a href={url('wiki/seasons/')}>Seasons</a> / Season {s.season}</p>
+  <div class="layout-2">
+    <div>
+      <p class="kicker">Season {s.season}</p>
+      <h1>{s.name}</h1>
+      {s.tribeSetup && <p class="lede">{s.tribeSetup}.</p>}
+      {s.season === LATEST_SEASON && <div class="notice info small">This is the current season and the data may still be filling in episode by episode. Winners are hidden on challenge pages until you choose to show them.</div>}
+      {s.country === 'Fiji' && <p>This season was filmed in Fiji. <a href={url('fiji/')}>Read the Fiji guide</a>.</p>}
+    </div>
+    <aside class="factbox">
+      <dl>
+        <dt>Location</dt><dd>{s.location}</dd>
+        <dt>Premiered</dt><dd>{formatDate(s.premiered)}</dd>
+        <dt>Finale</dt><dd>{formatDate(s.ended)}</dd>
+        <dt>Filming</dt><dd>{s.filmingStarted ? `${formatDate(s.filmingStarted)} to ${formatDate(s.filmingEnded)}` : 'Unknown'}</dd>
+        <dt>Castaways</dt><dd>{s.castSize ?? 'Unknown'}</dd>
+        <dt>Challenges</dt><dd>{list.length}</dd>
+      </dl>
+    </aside>
+  </div>
+
+  <h2>Challenges</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Ep.</th><th>Challenge</th><th>Type</th><th>Puzzle</th></tr></thead>
+      <tbody>{list.map((c) => <ChallengeRow c={c} showSeason={false} />)}</tbody>
+    </table>
+  </div>
+  <p>
+    {prev && <a href={url(`wiki/seasons/${prev.season}/`)}>← Season {prev.season}</a>}
+    {prev && next && ' · '}
+    {next && <a href={url(`wiki/seasons/${next.season}/`)}>Season {next.season} →</a>}
+  </p>
+</Base>

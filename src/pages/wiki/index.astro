@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import PuzzleDiagram from '../../components/PuzzleDiagram.astro';
+import { challenges, seasons, url, PUZZLE_TYPE_LABELS, type PuzzleType, games } from '../../lib/site';
+const puzzles = challenges.filter((c) => c.puzzleTypes.length);
+const types: PuzzleType[] = ['slide', 'word', '3d', 'lock', 'memory', 'other'];
+const recurring = new Set(challenges.map((c) => c.recurringName).filter(Boolean));
+---
+<Base title="Puzzle and challenge wiki">
+  <p class="kicker">Wiki</p>
+  <h1>Puzzle and challenge wiki</h1>
+  <p class="lede">A structured, searchable catalog of every Survivor (US) challenge in the open survivoR dataset: {challenges.length.toLocaleString()} challenges across {seasons.length} seasons, {puzzles.length} of them with a puzzle stage.</p>
+
+  <div class="grid">
+    <a class="card link" href={url('wiki/challenges/')}><p class="kicker">Browse</p><h2>All challenges</h2><p class="muted">Filter by season, reward or immunity, tribe or individual, and challenge features like water, balance or puzzles.</p></a>
+    <a class="card link" href={url('wiki/puzzles/')}><p class="kicker">Browse</p><h2>Puzzles</h2><p class="muted">Every puzzle stage, tagged slide, word, 3D, combination lock, memory or other, with a "playable" filter.</p></a>
+    <a class="card link" href={url('wiki/seasons/')}><p class="kicker">Browse</p><h2>Seasons</h2><p class="muted">One page per season with its challenges in episode order.</p></a>
+    <a class="card link" href={url('wiki/recurring/')}><p class="kicker">Browse</p><h2>Recurring challenges</h2><p class="muted">{recurring.size} recurring challenge families and every season they appeared in.</p></a>
+  </div>
+
+  <h2>Puzzles by type</h2>
+  <div class="grid">
+    {types.map((t) => {
+      const n = puzzles.filter((p) => p.puzzleTypes.includes(t)).length;
+      return (
+        <a class="card link" href={url(`wiki/puzzles/?ptype=${t}`)}>
+          <PuzzleDiagram type={t} size={120} caption=" " />
+          <h3>{PUZZLE_TYPE_LABELS[t]}</h3>
+          <p class="muted small">{n} puzzles{t === 'slide' || t === 'word' ? ` · ${games.filter((g) => (t === 'slide' ? g.game !== 'word' : g.game === 'word')).length} playable` : ''}</p>
+        </a>
+      );
+    })}
+  </div>
+
+  <div class="notice small">
+    <strong>About this data.</strong> Challenge names, descriptions, types and results come from the open <a href="https://github.com/doehm/survivoR">survivoR</a> dataset (MIT license). Puzzle sub-types are tagged from that data; "3D" is detected from the description text, so a few may be missing or mis-tagged. Images are original diagrams of each puzzle type. This site does not host screenshots from the show.
+  </div>
+</Base>

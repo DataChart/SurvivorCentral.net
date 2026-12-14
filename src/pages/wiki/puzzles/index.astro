@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ChallengeRow from '../../../components/ChallengeRow.astro';
+import ChallengeFilters from '../../../components/ChallengeFilters.astro';
+import { challenges, url } from '../../../lib/site';
+const list = challenges.filter((c) => c.puzzleTypes.length).reverse();
+---
+<Base title="Puzzles">
+  <p class="breadcrumbs"><a href={url('wiki/')}>Wiki</a> / Puzzles</p>
+  <h1>Puzzles</h1>
+  <p class="lede">{list.length} challenges with a puzzle stage. Tick "Playable here" to see the ones you can practice in the <a href={url('training/')}>training area</a>.</p>
+  <ChallengeFilters table="puzzle-table" puzzleMode />
+  <div class="table-wrap">
+    <table id="puzzle-table">
+      <thead><tr><th>Season</th><th>Ep.</th><th>Challenge</th><th>Type</th><th>Puzzle</th></tr></thead>
+      <tbody>{list.map((c) => <ChallengeRow c={c} />)}</tbody>
+    </table>
+  </div>
+</Base>

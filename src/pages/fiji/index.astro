@@ -1,0 +1,37 @@
+---
+import FijiArticle from '../../layouts/FijiArticle.astro';
+import { seasons, challenges, url } from '../../lib/site';
+const fijiSeasons = seasons.filter((s) => s.country === 'Fiji');
+const mamanuca = fijiSeasons.filter((s) => s.location.includes('Mamanuca'));
+const fijiChallenges = challenges.filter((c) => fijiSeasons.some((s) => s.season === c.season));
+const first = mamanuca[0];
+const last = mamanuca[mamanuca.length - 1];
+---
+<FijiArticle
+  title="Fiji guide"
+  summary="Fiji has been home to Survivor (US) for a decade. This guide covers where the show films, the culture of the islands, the plants and food, ocean safety, and the basics of visiting."
+  sources={[
+    { title: 'survivoR season summary data', url: 'https://github.com/doehm/survivoR' },
+    { title: 'Mamanuca Islands (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Mamanuca_Islands' },
+  ]}
+>
+  <div class="grid">
+    <div class="card"><p class="kicker">Seasons in Fiji</p><h2>{fijiSeasons.length}</h2><p class="muted small">Season 14, and every season from {first.season} to {last.season}</p></div>
+    <div class="card"><p class="kicker">Challenges filmed</p><h2>{fijiChallenges.length}</h2><p class="muted small"><a href={url(`wiki/challenges/`)}>Browse the wiki</a></p></div>
+  </div>
+
+  <h2>How the show came to Fiji</h2>
+  <p>Survivor first visited Fiji for season 14, <em>Survivor: Fiji</em>, filmed on Vanua Levu. From season {first.season}, <em>{first.name.replace(/^Survivor:\s*/, '')}</em>, the show settled in the Mamanuca Islands off western Viti Levu and has filmed every season there since.</p>
+
+  <h2>In this guide</h2>
+  <div class="grid">
+    <a class="card link" href={url('fiji/filming-islands/')}><h3>Filming islands</h3><p class="muted small">The Mamanuca group and how to visit respectfully.</p></a>
+    <a class="card link" href={url('fiji/culture-and-etiquette/')}><h3>Culture and etiquette</h3><p class="muted small">Land ownership, sevusevu, village customs, useful words.</p></a>
+    <a class="card link" href={url('fiji/plants-and-food/')}><h3>Plants and food</h3><p class="muted small">Coconut, taro, cassava and the plants to avoid.</p></a>
+    <a class="card link" href={url('fiji/ocean-safety/')}><h3>Ocean life and fish safety</h3><p class="muted small">Ciguatera fish poisoning and reef hazards.</p></a>
+    <a class="card link" href={url('fiji/weather-and-travel/')}><h3>Weather and travel</h3><p class="muted small">Wet and dry seasons, getting there, money.</p></a>
+  </div>
+
+  <h2>Seasons filmed in Fiji</h2>
+  <ul>{[...fijiSeasons].reverse().map((s) => <li><a href={url(`wiki/seasons/${s.season}/`)}>{s.name}</a> <span class="muted small">({s.location})</span></li>)}</ul>
+</FijiArticle>

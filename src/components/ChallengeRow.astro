@@ -1,0 +1,25 @@
+---
+import { type Challenge, url, seasonTitle, PUZZLE_TYPE_LABELS, gamesForChallenge } from '../lib/site';
+interface Props { c: Challenge; showSeason?: boolean }
+const { c, showSeason = true } = Astro.props;
+const playable = gamesForChallenge(c.slug).length > 0;
+const cls = (t: string) => (t === '3d' ? 'd3' : t);
+---
+<tr
+  data-season={c.season}
+  data-type={c.type}
+  data-format={c.outcome.join(' ')}
+  data-flags={c.flags.join(' ')}
+  data-ptypes={c.puzzleTypes.join(' ')}
+  data-playable={playable ? '1' : '0'}
+  data-text={`${c.name} ${c.recurringName ?? ''} ${c.description}`.toLowerCase()}
+>
+  {showSeason && <td>{c.season}{seasonTitle(c.season) !== String(c.season) && <div class="small muted">{seasonTitle(c.season)}</div>}</td>}
+  <td>{c.episode}</td>
+  <td><a href={url(`wiki/challenges/${c.slug}/`)}><strong>{c.name}</strong></a>{c.recurringName && c.recurringName !== c.name && <div class="small muted">Recurring: {c.recurringName}</div>}</td>
+  <td class="small">{c.type}<div class="muted">{c.outcome.join(', ')}</div></td>
+  <td>
+    {c.puzzleTypes.map((t) => <span class={`pill ${cls(t)}`}>{PUZZLE_TYPE_LABELS[t].split(' (')[0]}</span>)}
+    {playable && <span class="pill play">Playable</span>}
+  </td>
+</tr>

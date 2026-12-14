@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ChallengeRow from '../../../components/ChallengeRow.astro';
+import ChallengeFilters from '../../../components/ChallengeFilters.astro';
+import { challenges, url } from '../../../lib/site';
+const list = [...challenges].reverse();
+---
+<Base title="All challenges">
+  <p class="breadcrumbs"><a href={url('wiki/')}>Wiki</a> / Challenges</p>
+  <h1>All challenges</h1>
+  <p class="lede">Every challenge from Survivor (US) seasons 1 to {list[0].season}, newest first. Filters update the address bar, so you can share a filtered view.</p>
+  <ChallengeFilters table="challenge-table" />
+  <div class="table-wrap">
+    <table id="challenge-table">
+      <thead><tr><th>Season</th><th>Ep.</th><th>Challenge</th><th>Type</th><th>Puzzle</th></tr></thead>
+      <tbody>{list.map((c) => <ChallengeRow c={c} />)}</tbody>
+    </table>
+  </div>
+</Base>

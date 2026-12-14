@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PuzzleDiagram from '../../components/PuzzleDiagram.astro';
+import { url } from '../../lib/site';
+---
+<Base title="Strategy guides" searchable>
+  <p class="breadcrumbs"><a href={url('training/')}>Training</a> / Strategy guides</p>
+  <h1>Strategy guides</h1>
+  <p class="lede">General methods for the puzzle types in the training area. Practice them on the boards here until they feel automatic.</p>
+
+  <section class="layout-2">
+    <div>
+      <h2 id="slide">Sliding tile puzzles</h2>
+      <ol>
+        <li><strong>Solve the top row first, then the left column.</strong> Each time you finish a row or column, the puzzle becomes a smaller one of the same kind. A 4x4 becomes a 3x3, then a 2x3.</li>
+        <li><strong>Place the last two tiles of a row together.</strong> Park the second-to-last tile in the corner spot, bring the last tile directly beneath it, then rotate both into place. Trying to place them one at a time knocks the first out again.</li>
+        <li><strong>Move the gap, not the tiles.</strong> Think about where the empty space needs to go next. Cycling the gap around a 2x2 block moves a tile one step along its path.</li>
+        <li><strong>Finish with the bottom two rows column by column.</strong> Pair the top and bottom tile of each column and rotate them in, left to right.</li>
+        <li><strong>Learn the picture.</strong> On the show, tiles often carry part of an image rather than numbers. Practice here with numbers off.</li>
+      </ol>
+    </div>
+    <PuzzleDiagram type="slide" />
+  </section>
+
+  <section>
+    <h2 id="block">Sliding block (Klotski-style) puzzles</h2>
+    <ol>
+      <li><strong>Work backward from the exit.</strong> Ask what must be out of the way for the target to take its last step, then what must move for that.</li>
+      <li><strong>Keep the two empty cells together.</strong> Two gaps side by side let a wide or tall block move. Split gaps leave you stuck.</li>
+      <li><strong>Small blocks are your tools.</strong> Use the single squares to shuffle space around the board.</li>
+      <li><strong>Use undo freely while practicing.</strong> In a real challenge there is no undo, so practice the opening moves until you can do them from memory.</li>
+    </ol>
+  </section>
+
+  <section class="layout-2">
+    <div>
+      <h2 id="word">Word puzzles</h2>
+      <ol>
+        <li><strong>Count the slots.</strong> Word lengths and spaces narrow the answer fast. A phrase of four words with one two-letter word is a big clue.</li>
+        <li><strong>Find the endings first.</strong> Look for -ING, -TION, -NESS, -MENT, -ABLE and -ITY in the tiles. Survivor answers are often abstract nouns like these.</li>
+        <li><strong>Think about the theme.</strong> Answers usually connect to the game: perseverance, the merge, the final tribal, loved ones.</li>
+        <li><strong>Sort the vowels.</strong> Put vowels in one group and consonants in another to see what combinations are possible.</li>
+        <li><strong>Commit and check.</strong> Fill a candidate word in full; the board tells you right away if it is wrong.</li>
+      </ol>
+    </div>
+    <PuzzleDiagram type="word" />
+  </section>
+</Base>

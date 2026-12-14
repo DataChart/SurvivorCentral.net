@@ -1,0 +1,51 @@
+---
+import Base from './Base.astro';
+import { url } from '../lib/site';
+
+export interface Source { title: string; url: string }
+interface Props {
+  frontmatter?: { title: string; summary?: string; safety?: boolean; sources?: Source[]; reviewer?: string; lastReviewed?: string };
+  title?: string; summary?: string; safety?: boolean; sources?: Source[]; reviewer?: string; lastReviewed?: string;
+}
+const fm = Astro.props.frontmatter ?? (Astro.props as Required<Props>);
+const sections = [
+  ['fiji/', 'Overview'],
+  ['fiji/filming-islands/', 'Filming islands'],
+  ['fiji/culture-and-etiquette/', 'Culture and etiquette'],
+  ['fiji/plants-and-food/', 'Plants and food'],
+  ['fiji/ocean-safety/', 'Ocean life and fish safety'],
+  ['fiji/weather-and-travel/', 'Weather and travel'],
+];
+const here = Astro.url.pathname;
+---
+<Base title={`${fm.title} · Fiji guide`} description={fm.summary} searchable>
+  <p class="breadcrumbs"><a href={url('fiji/')}>Fiji guide</a> / {fm.title}</p>
+  <div class="layout-2">
+    <article>
+      <p class="kicker">Fiji guide</p>
+      <h1>{fm.title}</h1>
+      {fm.summary && <p class="lede">{fm.summary}</p>}
+      {fm.safety && (
+        <div class="notice warn" role="note">
+          <strong>Do not forage without a local guide and landowner permission.</strong> Most land and inshore reefs in Fiji belong to Fijian clans under customary ownership, so taking plants, coconuts or seafood without permission is trespass. This page is general education about Fiji's plants, food and wildlife, not survival instructions.
+        </div>
+      )}
+      <slot />
+      {fm.sources && fm.sources.length > 0 && (
+        <section>
+          <h2>Sources</h2>
+          <ul class="small">{fm.sources.map((s) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
+        </section>
+      )}
+      <p class="small muted">Reviewer: {fm.reviewer ?? 'Not yet reviewed. A Fijian or botanical reviewer must check this page before launch.'}{fm.lastReviewed && ` · Last reviewed ${fm.lastReviewed}`}</p>
+    </article>
+    <aside>
+      <nav class="factbox" aria-label="Fiji guide sections">
+        <p class="kicker">In this guide</p>
+        <ul>
+          {sections.map(([href, label]) => <li>{here === url(href) ? <strong>{label}</strong> : <a href={url(href)}>{label}</a>}</li>)}
+        </ul>
+      </nav>
+    </aside>
+  </div>
+</Base>

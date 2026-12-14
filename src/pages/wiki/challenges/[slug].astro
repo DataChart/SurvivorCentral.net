@@ -1,0 +1,85 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PuzzleDiagram from '../../../components/PuzzleDiagram.astro';
+import {
+  challenges, url, seasonTitle, challengeLabel, gamesForChallenge, FLAG_LABELS,
+  PUZZLE_TYPE_LABELS, GAME_LABELS, isFiji, type Challenge,
+} from '../../../lib/site';
+
+export function getStaticPaths() {
+  return challenges.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: Challenge };
+const playable = gamesForChallenge(c.slug);
+const recurring = c.recurringName ? challenges.filter((x) => x.recurringName === c.recurringName && x.slug !== c.slug) : [];
+const sameEpisode = challenges.filter((x) => x.season === c.season && x.episode === c.episode && x.slug !== c.slug);
+const winnerText = [...c.winners.tribes, ...c.winners.castaways];
+const isPuzzle = c.puzzleTypes.length > 0;
+const title = `${c.name} (${challengeLabel(c)})`;
+---
+<Base title={title} description={c.description.slice(0, 155)} searchable>
+  <p class="breadcrumbs"><a href={url('wiki/')}>Wiki</a> / <a href={url(`wiki/seasons/${c.season}/`)}>Season {c.season}</a> / {c.name}</p>
+  <div class="layout-2">
+    <article>
+      <p class="kicker">{challengeLabel(c)} · {c.type}</p>
+      <h1>{c.name}</h1>
+      {c.recurringName && c.recurringName !== c.name && <p class="muted">Recurring challenge: <strong>{c.recurringName}</strong></p>}
+      <h2>How it works</h2>
+      <p>{c.description || 'No description recorded yet.'}</p>
+
+      {isPuzzle && (
+        <section>
+          <h2>Puzzle</h2>
+          <p>{c.puzzleTypes.map((t) => PUZZLE_TYPE_LABELS[t]).join(', ')} puzzle.</p>
+          {playable.length > 0 ? (
+            <div class="notice info">
+              <strong>Practice this puzzle.</strong>
+              <ul>
+                {playable.map((g) => <li><a href={url(`training/play/${g.id}/`)}>{g.title}</a> <span class="muted small">({GAME_LABELS[g.game]}, {g.difficulty})</span></li>)}
+              </ul>
+            </div>
+          ) : (
+            c.puzzleTypes.some((t) => t === 'slide' || t === 'word') && <p class="muted small">No digital version yet. Slide and word puzzles are the next to be added to the training area.</p>
+          )}
+          {c.puzzleTypes.includes('3d') && <p class="muted small">3D puzzles are catalogued but not playable in the MVP. A 3D viewer is on the roadmap.</p>}
+        </section>
+      )}
+
+      <details class="spoiler">
+        <summary>Show result (spoiler)</summary>
+        {winnerText.length ? <p>Won by: <strong>{winnerText.join(', ')}</strong>{c.outcome.length > 0 && <span class="muted"> ({c.outcome.join(', ').toLowerCase()} result)</span>}</p> : <p class="muted">No result recorded.</p>}
+      </details>
+
+      {recurring.length > 0 && (
+        <section>
+          <h2>Other versions of {c.recurringName}</h2>
+          <ul>{recurring.map((r) => <li><a href={url(`wiki/challenges/${r.slug}/`)}>{r.name}</a> <span class="muted small">({challengeLabel(r)}, {seasonTitle(r.season)})</span></li>)}</ul>
+        </section>
+      )}
+      {sameEpisode.length > 0 && (
+        <section>
+          <h2>Same episode</h2>
+          <ul>{sameEpisode.map((r) => <li><a href={url(`wiki/challenges/${r.slug}/`)}>{r.name}</a> <span class="muted small">({r.type})</span></li>)}</ul>
+        </section>
+      )}
+
+      <h2>Sources</h2>
+      <p class="small muted">Name, description, type and result from the <a href="https://github.com/doehm/survivoR">survivoR</a> dataset (MIT license), challenge {c.challengeId} of season {c.season}. Verify against the episode before quoting.</p>
+    </article>
+
+    <aside>
+      {isPuzzle && <PuzzleDiagram type={c.puzzleTypes[0]} />}
+      {isPuzzle && <div class="screenshot-slot">No screenshot. By policy this site uses original diagrams instead of frames from the show.</div>}
+      <div class="factbox" style="margin-top:1rem">
+        <dl>
+          <dt>Season</dt><dd><a href={url(`wiki/seasons/${c.season}/`)}>{c.season}: {seasonTitle(c.season)}</a></dd>
+          <dt>Episode</dt><dd>{c.episode}</dd>
+          <dt>Type</dt><dd>{c.type}</dd>
+          <dt>Format</dt><dd>{c.outcome.join(', ') || 'Unknown'}</dd>
+          {isFiji(c.season) && (<><dt>Filmed in</dt><dd><a href={url('fiji/')}>Fiji</a></dd></>)}
+          <dt>Features</dt><dd>{c.flags.length ? c.flags.map((f) => <span class="pill">{FLAG_LABELS[f] ?? f}</span>) : 'None tagged'}</dd>
+        </dl>
+      </div>
+    </aside>
+  </div>
+</Base>

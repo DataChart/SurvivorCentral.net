@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { games, url, challengeBySlug, challengeLabel, GAME_LABELS, seasonTitle, type GameConfig } from '../../../lib/site';
+export function getStaticPaths() {
+  return games.map((g) => ({ params: { id: g.id }, props: { g } }));
+}
+const { g } = Astro.props as { g: GameConfig };
+const c = challengeBySlug.get(g.challenge);
+const others = games.filter((x) => x.game === g.game && x.id !== g.id);
+// The answer stays out of the page text so search and the page source do not spoil it.
+const config = { ...g };
+---
+<Base title={g.title} searchable>
+  <p class="breadcrumbs"><a href={url('training/')}>Training</a> / {GAME_LABELS[g.game]} / {g.game === 'word' ? 'Word puzzle' : g.title}</p>
+  <p class="kicker">{GAME_LABELS[g.game]} · {g.difficulty}</p>
+  <h1 data-pagefind-ignore>{g.game === 'word' ? `Word puzzle from ${c?.name ?? 'the show'}` : g.title}</h1>
+  {c && <p class="lede">Based on <a href={url(`wiki/challenges/${c.slug}/`)}>{c.name}</a> ({challengeLabel(c)}, {seasonTitle(c.season)}). <a href={url(`wiki/challenges/${c.slug}/`)}>How it looked on the show →</a></p>}
+  {g.note && <p class="muted">{g.note}</p>}
+  <div id="game" data-game-config={JSON.stringify(config)} data-pagefind-ignore><p class="muted">Loading the puzzle… (JavaScript is needed to play.)</p></div>
+  {others.length > 0 && (
+    <section>
+      <h2>More {GAME_LABELS[g.game].toLowerCase()}</h2>
+      <ul>{others.map((o) => <li><a href={url(`training/play/${o.id}/`)}>{o.game === 'word' ? `Word puzzle from ${challengeBySlug.get(o.challenge)?.name}` : o.title}</a> <span class="muted small">({o.difficulty})</span></li>)}</ul>
+    </section>
+  )}
+  <script>
+    import { mountAll } from '../../../games/ui.ts';
+    mountAll();
+  </script>
+</Base>

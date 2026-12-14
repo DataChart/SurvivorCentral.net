@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { games, url, challengeBySlug, challengeLabel } from '../../lib/site';
+const pool = games.map((g) => ({ ...g, challengeName: challengeBySlug.get(g.challenge)?.name, challengeLabel: challengeBySlug.get(g.challenge) ? challengeLabel(challengeBySlug.get(g.challenge)!) : '' }));
+---
+<Base title="Daily puzzle">
+  <p class="breadcrumbs"><a href={url('training/')}>Training</a> / Daily puzzle</p>
+  <p class="kicker">Daily puzzle · <span id="daily-date"></span></p>
+  <h1 id="daily-title">Today's puzzle</h1>
+  <p class="lede" id="daily-source"></p>
+  <div id="daily-game" data-pool={JSON.stringify(pool)} data-base={url('')}><p class="muted">Loading today's puzzle… (JavaScript is needed to play.)</p></div>
+  <p class="small muted">Everyone gets the same puzzle and the same scramble on the same day, based on your local date. A new one appears at midnight.</p>
+  <script>
+    import { mountGame, type GameConfig } from '../../games/ui.ts';
+    import { createRng, localDateKey, randomInt } from '../../games/rng.ts';
+    const el = document.getElementById('daily-game')!;
+    const pool = JSON.parse(el.dataset.pool!) as (GameConfig & { challenge: string; challengeName?: string; challengeLabel: string })[];
+    const day = localDateKey();
+    const pick = pool[randomInt(createRng(`daily:${day}`), pool.length)];
+    document.getElementById('daily-date')!.textContent = day;
+    document.getElementById('daily-title')!.textContent = pick.game === 'word' ? `Today: a word puzzle from ${pick.challengeName}` : `Today: ${pick.title}`;
+    const src = document.getElementById('daily-source')!;
+    src.innerHTML = '';
+    const a = document.createElement('a');
+    a.href = `${el.dataset.base}wiki/challenges/${pick.challenge}/`;
+    a.textContent = pick.challengeName ?? 'the challenge';
+    src.append('Based on ', a, ` (${pick.challengeLabel}).`);
+    mountGame(el, pick, { seed: `daily:${day}`, storageId: `daily:${day}`, shareLabel: `SurvivorCentral.net daily puzzle ${day}` });
+  </script>
+</Base>

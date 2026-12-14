@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { challenges, url } from '../../../lib/site';
+const groups = new Map<string, typeof challenges>();
+for (const c of challenges) {
+  if (!c.recurringName) continue;
+  if (!groups.has(c.recurringName)) groups.set(c.recurringName, []);
+  groups.get(c.recurringName)!.push(c);
+}
+const list = [...groups.entries()].filter(([, cs]) => cs.length > 1).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+---
+<Base title="Recurring challenges">
+  <p class="breadcrumbs"><a href={url('wiki/')}>Wiki</a> / Recurring challenges</p>
+  <h1>Recurring challenges</h1>
+  <p class="lede">{list.length} challenges that have run more than once, most frequent first.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Recurring challenge</th><th>Times run</th><th>Appearances</th></tr></thead>
+      <tbody>
+        {list.map(([name, cs]) => (
+          <tr>
+            <td><strong>{name}</strong>{cs.some((c) => c.puzzleTypes.length) && <div><span class="pill">Has a puzzle</span></div>}</td>
+            <td>{cs.length}</td>
+            <td class="small">{cs.map((c, i) => <>{i > 0 && ', '}<a href={url(`wiki/challenges/${c.slug}/`)}>S{c.season} E{c.episode}</a></>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>

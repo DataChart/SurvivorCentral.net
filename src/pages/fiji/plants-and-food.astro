@@ -1,0 +1,30 @@
+---
+import FijiArticle from '../../layouts/FijiArticle.astro';
+import species from '../../data/fiji-species.json';
+const labels = { edible: 'Eaten in Fiji', caution: 'Eaten only with preparation', toxic: 'Toxic' } as const;
+const sources = species.map((s) => s.source);
+---
+<FijiArticle
+  title="Plants and food"
+  summary="How Fijians grow, prepare and share the plants castaways see around them, and which ones are dangerous."
+  safety={true}
+  sources={sources}
+>
+  <p>Fijian food is built on root crops, coconut and the sea. Almost everything edible near a beach is planted, tended and owned by someone, so the right way to try it is at a market, a village meal or a <em>lovo</em> (earth oven feast).</p>
+  <div class="notice info small">
+    <strong>Never decide a plant is safe from how it looks.</strong> Several Fiji staples are toxic raw, and some poisonous plants look like food. The cards below are for learning, not identification in the field.
+  </div>
+  <div class="species">
+    {species.map((s) => (
+      <article class={`card ${s.verdict}`}>
+        <p class="verdict">{labels[s.verdict as keyof typeof labels]}</p>
+        <h3>{s.common}</h3>
+        <p class="names">{s.fijian && <>Fijian: <em>{s.fijian}</em> · </>}<em>{s.scientific}</em></p>
+        <p>{s.summary}</p>
+        <p class="small"><strong>Caution:</strong> {s.caution}</p>
+        <p class="small muted"><strong>Look-alikes:</strong> {s.lookalikes}</p>
+      </article>
+    ))}
+  </div>
+  <p class="small muted">Plant photos will be added from openly licensed sources (for example Wikimedia Commons, with credit) or the site's own photography.</p>
+</FijiArticle>

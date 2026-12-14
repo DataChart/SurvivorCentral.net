@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { seasons, challenges, url, formatDate } from '../../../lib/site';
+const list = [...seasons].reverse();
+---
+<Base title="Seasons">
+  <p class="breadcrumbs"><a href={url('wiki/')}>Wiki</a> / Seasons</p>
+  <h1>Seasons</h1>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Season</th><th>Location</th><th>Premiered</th><th>Challenges</th><th>Puzzles</th></tr></thead>
+      <tbody>
+        {list.map((s) => {
+          const cs = challenges.filter((c) => c.season === s.season);
+          return (
+            <tr>
+              <td>{s.season}</td>
+              <td><a href={url(`wiki/seasons/${s.season}/`)}><strong>{s.name}</strong></a></td>
+              <td class="small">{s.location}</td>
+              <td class="small">{formatDate(s.premiered)}</td>
+              <td>{cs.length}</td>
+              <td>{cs.filter((c) => c.puzzleTypes.length).length}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</Base>

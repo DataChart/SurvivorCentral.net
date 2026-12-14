@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import { SITE_NAME, url } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Adds the page to the Pagefind search index. */
+  searchable?: boolean;
+}
+const { title, description = 'An unofficial fan hub for Survivor puzzles and challenges, puzzle practice, and a guide to Fiji.', searchable = false } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME}: unofficial Survivor puzzle wiki, training and Fiji guide`;
+const path = Astro.url.pathname;
+const nav = [
+  { href: url('wiki/'), label: 'Wiki' },
+  { href: url('training/'), label: 'Training' },
+  { href: url('fiji/'), label: 'Fiji guide' },
+  { href: url('search/'), label: 'Search' },
+  { href: url('about/'), label: 'About' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#0a4558" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href={url()}>
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#2b9db3"/><path d="M4 21c4-3 8-3 12 0s8 3 12 0v6H4z" fill="#0a4558"/><circle cx="21" cy="11" r="4" fill="#f6b26b"/></svg>
+          {SITE_NAME}
+          <span class="badge-unofficial">Unofficial fan site</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main" data-pagefind-body={searchable ? '' : undefined}>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="inner">
+        <p><strong>{SITE_NAME} is an unofficial fan site.</strong> It is not affiliated with, endorsed or sponsored by CBS, Paramount, or Survivor Productions, LLC. Survivor is a trademark of its owners. Puzzle illustrations and game art on this site are original works.</p>
+        <p>Challenge data from the <a href="https://github.com/doehm/survivoR">survivoR</a> project (MIT license). Site text is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The Fiji guide is general education, not survival advice.</p>
+        <p><a href={url('about/')}>About and credits</a> · <a href={url('about/takedown/')}>Copyright and takedown</a> · <a href={url('about/privacy/')}>Privacy</a> · No ads, no tracking cookies.</p>
+      </div>
+    </footer>
+  </body>
+</html>

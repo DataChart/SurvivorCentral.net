@@ -1,0 +1,89 @@
+[
+  {
+    "id": "slide-sea-stars",
+    "game": "slide",
+    "title": "Sea Stars sliding tiles",
+    "challenge": "s10-c13",
+    "size": 4,
+    "art": "reef",
+    "difficulty": "Medium",
+    "parSeconds": 180,
+    "note": "The show used a giant 16-square floating sliding puzzle. This practice version keeps the 4x4 grid with original art."
+  },
+  {
+    "id": "slide-open",
+    "game": "slide",
+    "title": "Eight-piece warm-up",
+    "challenge": "s37-c1",
+    "size": 3,
+    "art": "sunset",
+    "difficulty": "Easy",
+    "parSeconds": 60,
+    "note": "The opening challenge offered an 8-piece slide puzzle. Practice the 3x3 version here."
+  },
+  {
+    "id": "slide-paradise-lost",
+    "game": "slide",
+    "title": "Giant slide puzzle (expert practice)",
+    "challenge": "s44-c2",
+    "size": 5,
+    "art": "palms",
+    "difficulty": "Hard",
+    "parSeconds": 420,
+    "note": "The data does not record the grid size used on the show, so this is a 5x5 practice board."
+  },
+  {
+    "id": "block-crate-escape",
+    "game": "block",
+    "title": "Crate Escape sliding blocks",
+    "challenge": "s23-c3",
+    "difficulty": "Hard",
+    "parSeconds": 600,
+    "note": "The tribes solved a Klotski-style puzzle to free their largest crate. This board uses the classic public domain Klotski layout: move the big 2x2 crate to the exit at the bottom.",
+    "cols": 4,
+    "rows": 5,
+    "target": "A",
+    "exit": { "x": 1, "y": 3 },
+    "blocks": [
+      { "id": "B", "x": 0, "y": 0, "w": 1, "h": 2 },
+      { "id": "A", "x": 1, "y": 0, "w": 2, "h": 2 },
+      { "id": "C", "x": 3, "y": 0, "w": 1, "h": 2 },
+      { "id": "D", "x": 0, "y": 2, "w": 1, "h": 2 },
+      { "id": "E", "x": 1, "y": 2, "w": 2, "h": 1 },
+      { "id": "F", "x": 3, "y": 2, "w": 1, "h": 2 },
+      { "id": "G", "x": 1, "y": 3, "w": 1, "h": 1 },
+      { "id": "H", "x": 2, "y": 3, "w": 1, "h": 1 },
+      { "id": "I", "x": 0, "y": 4, "w": 1, "h": 1 },
+      { "id": "J", "x": 3, "y": 4, "w": 1, "h": 1 }
+    ]
+  },
+  {
+    "id": "block-warmup",
+    "game": "block",
+    "title": "Sliding blocks warm-up",
+    "challenge": "s23-c3",
+    "difficulty": "Easy",
+    "parSeconds": 120,
+    "note": "A short original layout to learn how sliding blocks move before trying the full Crate Escape board.",
+    "cols": 4,
+    "rows": 5,
+    "target": "A",
+    "exit": { "x": 1, "y": 3 },
+    "blocks": [
+      { "id": "A", "x": 1, "y": 0, "w": 2, "h": 2 },
+      { "id": "B", "x": 0, "y": 0, "w": 1, "h": 2 },
+      { "id": "C", "x": 3, "y": 0, "w": 1, "h": 2 },
+      { "id": "E", "x": 1, "y": 2, "w": 2, "h": 1 },
+      { "id": "G", "x": 0, "y": 3, "w": 1, "h": 1 },
+      { "id": "H", "x": 3, "y": 3, "w": 1, "h": 1 }
+    ]
+  },
+  { "id": "word-persistence", "game": "word", "title": "Arch word: PERSISTENCE", "challenge": "s46-c3", "answer": "PERSISTENCE", "difficulty": "Medium", "parSeconds": 90 },
+  { "id": "word-resourcefulness", "game": "word", "title": "Arch word: RESOURCEFULNESS", "challenge": "s45-c14", "answer": "RESOURCEFULNESS", "difficulty": "Hard", "parSeconds": 150 },
+  { "id": "word-invulnerable", "game": "word", "title": "Letter blocks: INVULNERABLE", "challenge": "s35-c19", "answer": "INVULNERABLE", "difficulty": "Medium", "parSeconds": 100 },
+  { "id": "word-nourishment", "game": "word", "title": "Word puzzle: NOURISHMENT", "challenge": "s31-c20", "answer": "NOURISHMENT", "difficulty": "Medium", "parSeconds": 90 },
+  { "id": "word-celebration", "game": "word", "title": "Arch word: CELEBRATION", "challenge": "s50-c7", "answer": "CELEBRATION", "difficulty": "Medium", "parSeconds": 90 },
+  { "id": "word-final-three", "game": "word", "title": "Word scramble: FINAL THREE", "challenge": "s9-c25", "answer": "FINAL THREE", "difficulty": "Easy", "parSeconds": 60 },
+  { "id": "word-family-comes-first", "game": "word", "title": "Phrase: FAMILY COMES FIRST", "challenge": "s21-c19", "answer": "FAMILY COMES FIRST", "difficulty": "Medium", "parSeconds": 120 },
+  { "id": "word-safely-moving-forward", "game": "word", "title": "Phrase: SAFELY MOVING FORWARD TONIGHT", "challenge": "s45-c8", "answer": "SAFELY MOVING FORWARD TONIGHT", "difficulty": "Hard", "parSeconds": 240 }
+]

@@ -1,0 +1,79 @@
+---
+// Original, generic illustrations for each puzzle type. These are not
+// copies of any on-show puzzle; they explain how the type of puzzle works.
+import type { PuzzleType } from '../lib/site';
+interface Props { type: PuzzleType; caption?: string; size?: number }
+const { type, caption, size = 220 } = Astro.props;
+const alts: Record<PuzzleType, string> = {
+  slide: 'Diagram of a sliding tile puzzle: a square frame of tiles with one empty space, arrows show a tile sliding into the gap.',
+  word: 'Diagram of a word puzzle: scrambled letter tiles above a row of empty slots.',
+  '3d': 'Diagram of a 3D puzzle: colored cubes stacked into a tower.',
+  lock: 'Diagram of a combination lock puzzle: a lock with three number dials.',
+  memory: 'Diagram of a memory puzzle: a grid of face-down cards with two turned over showing matching symbols.',
+  other: 'Diagram of an assembly puzzle: interlocking pieces fitting into a frame.',
+};
+---
+<figure class="diagram">
+  <svg width={size} height={size} viewBox="0 0 200 200" role="img" aria-label={alts[type]}>
+    <rect width="200" height="200" rx="16" fill="#f6ecdc" />
+    {type === 'slide' && (
+      <g>
+        <rect x="30" y="30" width="140" height="140" rx="8" fill="#13313d" />
+        {[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => (r === 2 && c === 2 ? null : (
+          <rect x={35 + c * 45} y={35 + r * 45} width="40" height="40" rx="5" fill={['#2b9db3', '#d9561f', '#3f7a3a'][(r + c) % 3]} />
+        ))))}
+        <path d="M128 150 h22 m-8 -7 l8 7 l-8 7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" />
+      </g>
+    )}
+    {type === 'word' && (
+      <g font-family="system-ui, sans-serif" font-weight="800" font-size="20" text-anchor="middle">
+        {['T', 'R', 'B', 'I', 'E'].map((l, i) => (
+          <g transform={`translate(${26 + i * 32} ${40 + (i % 2) * 14}) rotate(${(i - 2) * 7})`}>
+            <rect x="-13" y="-16" width="26" height="30" rx="5" fill="#c99a5b" /><text y="7" fill="#3b2a14">{l}</text>
+          </g>
+        ))}
+        {[0, 1, 2, 3, 4].map((i) => <rect x={22 + i * 32} y="120" width="28" height="34" rx="5" fill="#fff" stroke="#0d5c78" stroke-width="3" />)}
+        <text x="100" y="105" font-size="22" fill="#d9561f">↓</text>
+      </g>
+    )}
+    {type === '3d' && (
+      <g stroke="#13313d" stroke-width="2" stroke-linejoin="round">
+        {[0, 1, 2].map((i) => {
+          const y = 140 - i * 42;
+          const fills = [['#2b9db3', '#1f7a8c', '#5fc0d2'], ['#d9561f', '#a8411a', '#ef8a5c'], ['#3f7a3a', '#2c5a29', '#6aa865']][i];
+          return (
+            <g>
+              <path d={`M70 ${y} l30 -15 l30 15 l-30 15 z`} fill={fills[2]} />
+              <path d={`M70 ${y} v36 l30 15 v-36 z`} fill={fills[0]} />
+              <path d={`M130 ${y} v36 l-30 15 v-36 z`} fill={fills[1]} />
+            </g>
+          );
+        })}
+      </g>
+    )}
+    {type === 'lock' && (
+      <g font-family="system-ui, sans-serif" font-weight="800" font-size="22" text-anchor="middle">
+        <path d="M65 90 v-25 a35 35 0 0 1 70 0 v25" stroke="#56636b" stroke-width="12" fill="none" />
+        <rect x="40" y="88" width="120" height="80" rx="12" fill="#c99a5b" />
+        {[0, 1, 2].map((i) => (<g><rect x={56 + i * 32} y="108" width="26" height="40" rx="5" fill="#fff" stroke="#13313d" stroke-width="2" /><text x={69 + i * 32} y="136" fill="#13313d">{[4, 7, 1][i]}</text></g>))}
+      </g>
+    )}
+    {type === 'memory' && (
+      <g font-size="22" text-anchor="middle">
+        {[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => {
+          const open = (r === 0 && c === 1) || (r === 2 && c === 0);
+          return (<g><rect x={38 + c * 44} y={38 + r * 44} width="38" height="38" rx="6" fill={open ? '#fff' : '#0d5c78'} stroke="#13313d" stroke-width="2" />{open && <text x={57 + c * 44} y={65 + r * 44} fill="#d9561f">★</text>}</g>);
+        }))}
+      </g>
+    )}
+    {type === 'other' && (
+      <g stroke="#13313d" stroke-width="2">
+        <rect x="35" y="35" width="130" height="130" rx="8" fill="none" stroke-dasharray="6 5" />
+        <path d="M40 40 h60 v25 a10 10 0 0 0 0 20 v15 h-60 z" fill="#2b9db3" />
+        <path d="M100 40 h60 v60 h-25 a10 10 0 0 0 -20 0 h-15 v-15 a10 10 0 0 1 0 -20 z" fill="#d9561f" />
+        <path d="M40 100 h60 v60 h-60 z" fill="#3f7a3a" transform="translate(-6 12) rotate(-8 70 130)" />
+      </g>
+    )}
+  </svg>
+  <figcaption>{caption ?? 'Original illustrative diagram of this puzzle type. Not a picture of the on-show puzzle.'}</figcaption>
+</figure>

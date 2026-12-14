@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/site';
+---
+<Base title="About and credits">
+  <h1>About SurvivorCentral.net</h1>
+  <p class="lede">SurvivorCentral.net is a free, fan-run reference and practice site for fans of Survivor who want to study, replay and understand its puzzles and its Fiji setting.</p>
+
+  <h2>Disclaimer</h2>
+  <p>SurvivorCentral.net is an unofficial fan site. It is not affiliated with, endorsed or sponsored by CBS, Paramount, or Survivor Productions, LLC. Survivor is a trademark of its owners. Puzzle illustrations and game art on this site are original works. The site carries no ads, merchandise or affiliate links.</p>
+
+  <h2>Image policy</h2>
+  <ul>
+    <li>Every puzzle page uses an original diagram as its main image.</li>
+    <li>The site does not host screenshots, video or official press photos from the show.</li>
+    <li>Practice games recreate the type of puzzle (sliding tiles, sliding blocks, letter tiles) with original art. They do not copy the show's props, logos or graphics.</li>
+  </ul>
+
+  <h2>Content license</h2>
+  <p>Text written for this site is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a>. Text adapted from the Survivor Wiki on Fandom or from Wikipedia (CC BY-SA) is marked on the page where it appears, with a link to the original.</p>
+
+  <h2>Data and credits</h2>
+  <ul>
+    <li>Challenge names, descriptions, types, results and season details: the <a href="https://github.com/doehm/survivoR">survivoR</a> R package and dataset by Daniel Oehm and contributors, used under the MIT license.</li>
+    <li>Fiji guide sources are listed at the bottom of each Fiji page.</li>
+    <li>Built with <a href="https://astro.build/">Astro</a>; search by <a href="https://pagefind.app/">Pagefind</a>.</li>
+  </ul>
+
+  <h2>Corrections and contact</h2>
+  <p>Spotted a mistake? Open an issue on the project's GitHub repository. For copyright concerns, see <a href={url('about/takedown/')}>copyright and takedown</a>.</p>
+</Base>

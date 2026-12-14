@@ -1,0 +1,46 @@
+---
+import { seasons, FLAG_LABELS, PUZZLE_TYPE_LABELS } from '../lib/site';
+interface Props { table: string; puzzleMode?: boolean }
+const { table, puzzleMode = false } = Astro.props;
+---
+<form class="filters" data-filters={table} role="search" aria-label="Filter challenges">
+  <label>Search<input type="search" name="q" placeholder="Name or description" /></label>
+  <label>Season
+    <select name="season">
+      <option value="">All seasons</option>
+      {[...seasons].reverse().map((s) => <option value={s.season}>{s.season}: {s.name.replace(/^Survivor:\s*/, '')}</option>)}
+    </select>
+  </label>
+  <label>Type
+    <select name="type">
+      <option value="">Any</option>
+      <option>Immunity</option><option>Reward</option><option>Immunity and Reward</option><option>Duel</option>
+    </select>
+  </label>
+  <label>Format
+    <select name="format">
+      <option value="">Any</option>
+      <option value="Tribal">Tribe</option><option value="Team">Team</option><option value="Individual">Individual</option>
+    </select>
+  </label>
+  {puzzleMode ? (
+    <label>Puzzle type
+      <select name="ptype">
+        <option value="">Any</option>
+        {Object.entries(PUZZLE_TYPE_LABELS).map(([k, v]) => <option value={k}>{v}</option>)}
+      </select>
+    </label>
+  ) : (
+    <label>Feature
+      <select name="flag">
+        <option value="">Any</option>
+        {Object.entries(FLAG_LABELS).map(([k, v]) => <option value={k}>{v}</option>)}
+      </select>
+    </label>
+  )}
+  {!puzzleMode && <label class="check"><input type="checkbox" name="puzzle" value="1" /> Has a puzzle</label>}
+  <label class="check"><input type="checkbox" name="playable" value="1" /> Playable here</label>
+  <button class="btn ghost" type="reset">Clear</button>
+  <span class="result-count" data-count aria-live="polite"></span>
+</form>
+<script>import '../scripts/filters.ts';</script>

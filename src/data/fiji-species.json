@@ -1,0 +1,82 @@
+[
+  {
+    "common": "Coconut",
+    "fijian": "niu",
+    "scientific": "Cocos nucifera",
+    "verdict": "edible",
+    "summary": "Grown everywhere on the coast and used at every stage: drinking nuts, grated flesh, cream (lolo) for cooking, oil, and fronds for weaving and thatch.",
+    "caution": "Every coconut palm has an owner. Ask before taking nuts. Falling nuts cause real injuries; do not sit or camp under loaded palms.",
+    "lookalikes": "None that matter for the nut itself.",
+    "source": { "title": "Coconut (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Coconut" }
+  },
+  {
+    "common": "Taro",
+    "fijian": "dalo",
+    "scientific": "Colocasia esculenta",
+    "verdict": "caution",
+    "summary": "A staple root crop. The corm is boiled or baked, and the young leaves (rourou) are cooked in coconut cream.",
+    "caution": "Raw taro and raw leaves contain calcium oxalate crystals that burn the mouth and throat. Always cook thoroughly.",
+    "lookalikes": "Several related aroids, including giant taro (via), need different preparation. Do not assume a large-leaved plant is taro.",
+    "source": { "title": "Taro (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Taro" }
+  },
+  {
+    "common": "Cassava",
+    "fijian": "tavioka",
+    "scientific": "Manihot esculenta",
+    "verdict": "caution",
+    "summary": "One of the most eaten foods in Fiji, boiled, baked, or made into puddings.",
+    "caution": "Contains compounds that release cyanide. It must be peeled and fully cooked; bitter varieties need longer processing. Never eat it raw.",
+    "lookalikes": "Leaves resemble several unrelated shrubs.",
+    "source": { "title": "Cassava (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cassava" }
+  },
+  {
+    "common": "Breadfruit",
+    "fijian": "uto",
+    "scientific": "Artocarpus altilis",
+    "verdict": "edible",
+    "summary": "A large tree with starchy fruit that is roasted, boiled or baked when mature.",
+    "caution": "Eat only cooked, mature fruit. Trees are planted and owned.",
+    "lookalikes": "Jackfruit is a relative with a different fruit.",
+    "source": { "title": "Breadfruit (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Breadfruit" }
+  },
+  {
+    "common": "Sea grapes",
+    "fijian": "nama",
+    "scientific": "Caulerpa species (often C. racemosa or C. lentillifera)",
+    "verdict": "caution",
+    "summary": "A green seaweed with grape-like beads, sold at markets and eaten fresh with coconut and chili.",
+    "caution": "Buy from markets rather than collecting. Seaweed from polluted water is unsafe, and reef areas belong to communities.",
+    "lookalikes": "Other Caulerpa and green algae vary in taste and safety.",
+    "source": { "title": "Caulerpa lentillifera (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Caulerpa_lentillifera" }
+  },
+  {
+    "common": "Wild yam",
+    "fijian": "uvi (cultivated yams)",
+    "scientific": "Dioscorea species",
+    "verdict": "caution",
+    "summary": "Cultivated yams are a prized ceremonial crop. Some wild yams grow in forests too.",
+    "caution": "Several wild species, such as Dioscorea bulbifera, can be toxic unless prepared with long soaking and cooking. Do not eat wild yams without expert local knowledge.",
+    "lookalikes": "Wild and cultivated yams look alike above ground.",
+    "source": { "title": "Dioscorea (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Dioscorea" }
+  },
+  {
+    "common": "Sea mango",
+    "fijian": null,
+    "scientific": "Cerbera manghas",
+    "verdict": "toxic",
+    "summary": "A coastal tree with shiny leaves, fragrant white flowers and egg-sized fruit that turns red. Common along beaches in the Pacific.",
+    "caution": "All parts, especially the seed, contain heart toxins. Eating it can be fatal. Do not burn the wood for cooking.",
+    "lookalikes": "The fruit can be mistaken for a small mango.",
+    "source": { "title": "Cerbera manghas (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cerbera_manghas" }
+  },
+  {
+    "common": "Kava",
+    "fijian": "yaqona",
+    "scientific": "Piper methysticum",
+    "verdict": "caution",
+    "summary": "The dried root is pounded and mixed with water to make the ceremonial drink served at sevusevu and gatherings.",
+    "caution": "Mildly sedating. Avoid with alcohol or some medicines, and drink only as part of a hosted ceremony.",
+    "lookalikes": "Not usually confused; you will be given prepared root, not the plant.",
+    "source": { "title": "Kava (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kava" }
+  }
+]

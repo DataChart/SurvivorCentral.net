@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+<Base title="Search">
+  <h1>Search</h1>
+  <p class="lede">Search every challenge, season, practice puzzle and Fiji guide page.</p>
+  <link href={url('pagefind/pagefind-ui.css')} rel="stylesheet" />
+  <div id="search" data-bundle={url('pagefind/')}></div>
+  <noscript><p>Search needs JavaScript. You can also browse the <a href={url('wiki/challenges/')}>challenge list</a>.</p></noscript>
+  <p id="search-missing" class="notice small" hidden>The search index is built with <code>npm run build</code>. It is not available in <code>npm run dev</code>; use <code>npm run build && npm run preview</code> to try it.</p>
+  <script is:inline define:vars={{ src: url('pagefind/pagefind-ui.js') }}>
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = () => {
+      const params = new URLSearchParams(location.search);
+      // eslint-disable-next-line no-undef
+      const ui = new PagefindUI({ element: '#search', showSubResults: true, showImages: false });
+      if (params.get('q')) ui.triggerSearch(params.get('q'));
+    };
+    s.onerror = () => { document.getElementById('search-missing').hidden = false; };
+    document.head.append(s);
+  </script>
+</Base>
